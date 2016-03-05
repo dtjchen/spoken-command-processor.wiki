@@ -1,0 +1,5 @@
+- Pick words / commands
+- Get training data for said words: each pronounced by all of the speakers and saved in different .wav files
+- Train the NN on the words: create validation sets to split the data into training and testing data, and get the parameters of the NN
+- Once the layers of the NN are trained, we're ready to accept input from the speaker. The speaker will say a command and, using the NN, the server will make a prediction as to what command the speaker intended to say (by "comparing" his speech signal)
+- Server acts on the command accordingly (e.g. if "dial", then after predicting that this is what it is, the server would dial)
