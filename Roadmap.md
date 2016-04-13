@@ -1,5 +1,23 @@
-- Pick words / commands
-- Get training data for said words: each pronounced by all of the speakers and saved in different .wav files
-- Train the NN on the words: create validation sets to split the data into training and testing data, and get the parameters of the NN
-- Once the layers of the NN are trained, we're ready to accept input from the speaker. The speaker will say a command and, using the NN, the server will make a prediction as to what command the speaker intended to say (by "comparing" his speech signal)
-- Server acts on the command accordingly (e.g. if "dial", then after predicting that this is what it is, the server would dial)
+Use the [Keras](http://keras.io/layers/recurrent/#lstm) library initially (potentially move to TensorFlow later on).
+
+[Example](http://danielhnyk.cz/predicting-sequences-vectors-keras-using-rnn-lstm/):
+```python
+from keras.models import Sequential  
+from keras.layers.core import Dense, Activation, Droupout  
+from keras.layers.recurrent import LSTM
+
+
+model = Sequential()  
+model.add(LSTM(5, 300, return_sequences=True))  
+model.add(LSTM(300, 500, return_sequences=True))  
+model.add(Dropout(0.2))  
+model.add(LSTM(500, 200, return_sequences=False))  
+model.add(Dropout(0.2))  
+model.add(Dense(200, 3))  
+model.add(Activation("linear"))
+
+# Use our own loss function here instead of "mean_squared_error", etc. (see below)  
+model.compile(loss="mean_squared_error", optimizer="rmsprop")  
+```
+
+We need to choose a custom [loss function](http://keras.io/objectives/). Pass a custom loss function with prototypes [such as these](https://github.com/fchollet/keras/blob/master/keras/objectives.py) to `model.compile(...)`. We won't need to compute the derivative of the function since [Keras will do it automatically](http://stackoverflow.com/a/35344963/2708484).
