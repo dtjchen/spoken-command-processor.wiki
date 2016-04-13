@@ -1,6 +1,5 @@
-Use the [Keras](http://keras.io/layers/recurrent/#lstm) library initially (potentially move to TensorFlow later on).
+Use the [Keras](http://keras.io/layers/recurrent/#lstm) library initially (potentially move to TensorFlow later on). The following sample code comes from ["Predicting sequences of vectors (regression) in Keras using RNN - LSTM"](http://danielhnyk.cz/predicting-sequences-vectors-keras-using-rnn-lstm/):
 
-[Example](http://danielhnyk.cz/predicting-sequences-vectors-keras-using-rnn-lstm/):
 ```python
 from keras.models import Sequential  
 from keras.layers.core import Dense, Activation, Droupout  
