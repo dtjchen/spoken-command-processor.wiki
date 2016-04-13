@@ -19,4 +19,6 @@ model.add(Activation("linear"))
 model.compile(loss="mean_squared_error", optimizer="rmsprop")  
 ```
 
-We need to choose a custom [loss function](http://keras.io/objectives/). Pass a custom loss function with prototypes [such as these](https://github.com/fchollet/keras/blob/master/keras/objectives.py) to `model.compile(...)`. We won't need to compute the derivative of the function since [Keras will do it automatically](http://stackoverflow.com/a/35344963/2708484).
+We need to choose a custom [loss function](http://keras.io/objectives/). Pass a custom loss function with a prototype [like these](https://github.com/fchollet/keras/blob/master/keras/objectives.py) to `model.compile(...)`.
+
+We won't need to compute the derivative of the function since [Keras will do it automatically](http://stackoverflow.com/a/35344963/2708484).
