@@ -1,5 +1,6 @@
 ## `phonemes2text`: training
 
+Loss function of the model using 50 epochs.
 ```bash
 Epoch 1/50
 39826/39826 [==============================] - 186s - loss: 5.6256     
