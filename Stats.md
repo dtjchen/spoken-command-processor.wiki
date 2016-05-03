@@ -1,6 +1,19 @@
 ## `phonemes2text`: training
 
-Loss function of the model using 50 epochs.
+Loss function of the model using 50 epochs. Download [the weights](https://www.dropbox.com/s/xllhryxd2nief7p/phonemes2text_weights.h5?dl=0) to `model/data/phonemes2text/` and test it using the following:
+
+```python
+from model import phonemes2text
+
+def test_phonemes2text():
+    # not necessary to train if we have the weights in that directory already
+    #phonemes2text.train(summarize=False, data_limit=None)
+    phonemes2text.test()
+
+if __name__ == '__main__':
+    test_phonemes2text()
+```
+
 ```bash
 Epoch 1/50
 39826/39826 [==============================] - 186s - loss: 5.6256     
