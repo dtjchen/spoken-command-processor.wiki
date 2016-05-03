@@ -1,4 +1,4 @@
-# Training the `phonemes2text` model
+## `phonemes2text`: training
 
 ```bash
 Epoch 1/50
